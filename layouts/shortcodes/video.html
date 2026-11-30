@@ -1,10 +1,11 @@
 {{- $src := .Get "src" -}}
 {{- $ratio := .Get "ratio" | default "16 / 9" -}}
-
+{{- /* Without a poster, the #t fragment makes the browser show the first frame instead of a blank box. */ -}}
 <video
   controls
   playsinline
   preload="metadata"
   style="width: 100%; height: auto; aspect-ratio: {{ $ratio }}"
-  src="{{ $src }}"
+  {{ with .Get "poster" }}poster="{{ . }}"{{ end }}
+  src="{{ $src }}{{ if not (.Get "poster") }}#t=0.1{{ end }}"
 ></video>

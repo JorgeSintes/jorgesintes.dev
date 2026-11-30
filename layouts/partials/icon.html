@@ -1,0 +1,4 @@
+{{- /* Inline SVG icon from assets/icons/<name>.svg, decorative (the link or button around it carries the name). */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+{{- replace .Content "<svg " "<svg class=\"icon\" aria-hidden=\"true\" focusable=\"false\" " | safeHTML -}}
+{{- end -}}

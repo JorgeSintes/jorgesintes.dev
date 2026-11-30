@@ -1,8 +1,30 @@
 baseURL = 'https://jorgesintes.dev/'
-languageCode = 'en-us'
+locale = 'en-US'
 title = 'Jorge Sintes'
+disableKinds = ['taxonomy', 'term']
+
+# The feed lives at /posts/index.xml so it only lists posts (nginx redirects the old /index.xml).
+[outputs]
+home = ['html']
+
 [params]
-subtitle = 'ML Software Developer'
+subtitle = 'Machine Learning Software Developer'
+description = 'Personal site of Jorge Sintes, a machine learning software developer in Copenhagen: CV, projects and posts about things he builds.'
+images = ['profile_picture.jpeg']
+email = 'jorge@jorgesintes.dev'
+github = 'https://github.com/JorgeSintes'
+linkedin = 'https://www.linkedin.com/in/jorge-sintes'
+
+[[menus.main]]
+name = 'CV'
+pageRef = '/cv'
+weight = 10
+
+[[menus.main]]
+name = 'Posts'
+pageRef = '/posts'
+weight = 20
+
 [markup]
     [markup.highlight]
         noClasses=false

@@ -1,0 +1,5 @@
+{{- /* One row of the CV skills grid: a category label and its markdown list rendered as chips (bold items are core skills). */ -}}
+<div class="skill-row">
+  <p class="skill-label">{{ .Get "title" }}</p>
+  <div class="skill-chips">{{ .Inner | markdownify }}</div>
+</div>
