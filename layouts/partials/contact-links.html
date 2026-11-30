@@ -4,7 +4,7 @@
   (dict "name" "GitHub" "icon" "github" "url" site.Params.github)
   (dict "name" "LinkedIn" "icon" "linkedin" "url" site.Params.linkedin) -}}
 {{- range $links }}
-<a href="{{ .url }}" class="secondary"{{ if not $.labels }} aria-label="{{ .name }}"{{ end }}{{ if ne .icon "email" }} rel="me"{{ end }}>
+<a href="{{ .url }}" class="link-muted"{{ if not $.labels }} aria-label="{{ .name }}"{{ end }}{{ if ne .icon "email" }} rel="me"{{ end }}>
   {{- partial "icon.html" .icon }}{{ if $.labels }}<span>{{ .name }}</span>{{ end -}}
 </a>
 {{- end }}

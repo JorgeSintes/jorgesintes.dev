@@ -8,8 +8,8 @@ disableKinds = ['taxonomy', 'term']
 home = ['html']
 
 [params]
-subtitle = 'Machine Learning Software Developer'
-description = 'Personal site of Jorge Sintes, a machine learning software developer in Copenhagen: CV, projects and posts about things he builds.'
+subtitle = 'ML & Systems Engineer'
+description = 'Personal site of Jorge Sintes, an ML and systems engineer in Copenhagen: CV, projects and posts about things he builds.'
 images = ['profile_picture.jpeg']
 email = 'jorge@jorgesintes.dev'
 github = 'https://github.com/JorgeSintes'

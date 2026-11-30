@@ -22,29 +22,26 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" href="/posts/index.xml" title="{{ site.Title }}" />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/pico.lime.min.css" />
     <link rel="stylesheet" href="/css/catppuccin-latte.css" />
     <link rel="stylesheet" href="/css/catppuccin-macchiato.css" />
-    <link rel="stylesheet" href="/css/extra.css" />
-    <link rel="stylesheet" href="/css/cv.css" />
+    <link rel="stylesheet" href="/css/site.css" />
   </head>
 
   <body>
     <div class="container page-container" id="top">
-      <header>{{ partial "navbar.html" . }}</header>
-      <hr />
+      <header class="site-header">{{ partial "navbar.html" . }}</header>
       <main class="content-wrap">
         {{ if not .IsHome }}
         <header class="page-header">
           {{ block "header" . }}<h1>{{ .Title }}</h1>{{ end }}
         </header>
-        <hr />
         {{ end }}
         {{ block "main" . }}{{ .Content }}{{ end }}
       </main>
-      <footer>{{ partial "footer.html" . }}</footer>
+      <footer class="site-footer">{{ partial "footer.html" . }}</footer>
     </div>
     <script src="/js/theme-switcher.js"></script>
+    <script src="/js/turtle.js"></script>
     <script src="/js/copy-code.js"></script>
   </body>
 </html>

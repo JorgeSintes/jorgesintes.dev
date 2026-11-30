@@ -7,7 +7,7 @@
 
 {{ define "main" }}
 <div class="article-grid">
-  <div class="text-container">
+  <div class="text-container prose">
     {{ with .Resources.GetMatch "thumbnail.*" }}
     <img class="thumbnail-img" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" />
     {{ end }}
@@ -31,7 +31,7 @@
         // Always open on desktop (where the summary is hidden); collapsed on smaller screens.
         document.currentScript.previousElementSibling.open = matchMedia("(min-width: 1024px)").matches;
       </script>
-      <a href="#top" class="back-to-top secondary">↑ Back to top</a>
+      <a href="#top" class="back-to-top link-muted">↑ Back to top</a>
     </div>
   </aside>
   {{ end }}

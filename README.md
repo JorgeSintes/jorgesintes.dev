@@ -1,7 +1,7 @@
 # 🐢 jorgesintes.dev 🐢
 
 This repository contains the source code for my personal blog, built with [Hugo](https://gohugo.io/) and
-styled using [picoCSS](https://picocss.com/). Previously, I was using the
+styled with a single hand-written stylesheet (`static/css/site.css`). Previously, I was using the
 [Congo](https://jpanther.github.io/congo/) theme, but I decided to rewrite it from the minimal
 [Lugo](https://github.com/LukeSmithxyz/lugo) theme to bring it to a minimal codebase that I can easily
 understand, modify and use.

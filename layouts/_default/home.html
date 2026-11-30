@@ -7,10 +7,10 @@
   <div class="hero-text">
     <h1 class="main-title">{{ site.Title }}</h1>
     <p class="subtitle">{{ site.Params.subtitle }}</p>
-    <div class="home-content">{{ .Content }}</div>
+    <div class="home-content prose">{{ .Content }}</div>
     <p class="hero-actions">
-      <a href="/cv/" role="button">Read the CV</a>
-      <a href="mailto:{{ site.Params.email }}" role="button" class="secondary outline">Get in touch</a>
+      <a href="/cv/" class="button">Read the CV</a>
+      <a href="mailto:{{ site.Params.email }}" class="button button-outline">Get in touch</a>
     </p>
   </div>
 </section>
@@ -20,7 +20,7 @@
   <h2>Selected projects</h2>
   <div class="project-grid">
     {{ range . }}
-    <article class="project-card">
+    <article class="card project-card">
       <h3>{{ .name }}</h3>
       <p>{{ .summary }}</p>
       <footer>

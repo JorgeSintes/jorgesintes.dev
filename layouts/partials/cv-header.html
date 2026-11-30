@@ -8,7 +8,7 @@
   <p class="cv-summary">{{ .summary }}</p>
   <div class="cv-actions">
     {{ partial "contact-links.html" (dict "labels" true) }}
-    {{ with .pdf }}<a href="{{ . }}" role="button" class="cv-pdf-button">{{ partial "icon.html" "download" }}<span>Download PDF</span></a>{{ end }}
+    {{ with .pdf }}<a href="{{ . }}" class="button cv-pdf-button">{{ partial "icon.html" "download" }}<span>Download PDF</span></a>{{ end }}
   </div>
 </div>
 {{ end }}

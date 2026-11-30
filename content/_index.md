@@ -1,5 +1,5 @@
 ---
-description: "Personal site of Jorge Sintes, a machine learning software developer in Copenhagen: CV, projects and posts about things he builds."
+description: "Personal site of Jorge Sintes, an ML and systems engineer in Copenhagen: CV, projects and posts about things he builds."
 photoCredit: Thanks to [Ábel Nyerges](https://www.instagram.com/abelnyerges/) for the photo.
 projects:
   - name: PureGym MCP
@@ -15,11 +15,12 @@ projects:
   - name: Time series anomaly detection
     summary: A DTU research project combining variational autoencoders with GRUs to detect anomalies in vehicle telemetry.
     links:
+      - { label: Paper, url: "/files/time-series-anomaly-detection-vae-gru.pdf" }
       - { label: Code, url: "https://github.com/JorgeSintes/Advanced_Machine_Learning" }
 ---
 
-**Hola!** I'm Jorge, a Spanish machine learning software developer and occasional musician currently living in
-Copenhagen. At work, I build tools for 3D computer vision and the infrastructure that runs them.
+**Hola!** I'm Jorge, a Spanish ML and systems engineer and occasional musician currently living in
+Copenhagen. At work, I build the control software and infrastructure for a quantum diamond microscope.
 
 Here, I share what I’m working on, the challenges I face, and the solutions I come up with, sometimes with a
 bit of humor. If you've got questions or just want to chat, don't hesitate to get in touch. Thanks for

@@ -1,35 +1,50 @@
 ---
 title: CV
-description: CV of Jorge Sintes, machine learning software developer working on 3D computer vision and ML infrastructure in Copenhagen.
+description: CV of Jorge Sintes, ML and systems engineer building instrument-control software and infrastructure in Copenhagen.
 baseURL: "https://jorgesintes.dev/cv/"
 cv:
-  role: Machine Learning Software Developer · 3D computer vision and ML infrastructure · Copenhagen
+  role: ML & Systems Engineer · Copenhagen
   summary: >-
-    I build tools and pipelines for 3D human pose estimation at Grazper Technologies, from annotation software to
-    auto-annotation and model training. I also look after the infrastructure behind them: CI/CD on self-hosted
-    runners, package hosting, observability and experiment tracking.
+    I build the software that runs Diasense's quantum diamond microscope: instrument control, the experiment
+    workflow and the infrastructure around it. I work with the physics team to decide which nitrogen-vacancy
+    (NV) sensing measurements we run and how, with machine learning for data analysis and reconstruction as
+    the next step. Before that I built 3D pose-estimation tooling and ML infrastructure at Grazper
+    Technologies.
   pdf: /files/jorge-sintes-cv.pdf
 ---
 
 
 ## Experience
 
-{{< company_title companyName="Grazper Technologies" url="https://www.grazper.com" logoLight="/company_logos/grazper_logo_light.svg" logoDark="/company_logos/grazper_logo_dark.svg" >}}
+{{< company_title companyName="Diasense" url="https://diasense.dk" logoLight="/company_logos/diasense_logo_light.svg" logoDark="/company_logos/diasense_logo_dark.svg" >}}
 
-{{< position title="Machine Learning Software Developer" duration="04/2023 - Present" >}}
+{{< position title="ML & Systems Engineer" duration="07/2026 - Present" >}}
 
-- Led the redesign of a legacy multi-camera annotation tool into a modern **FastAPI + Vue** web application
-  tailored to Grazper's large-scale **3D computer vision datasets**, enabling **~10 internal annotators** to
-  work efficiently through a novel **3D-first interaction model** for pose correction and review.
-- Collaborated on fine-tuning **Ultralytics YOLO 2D pose-estimation models** on Grazper's in-house
-  multi-camera datasets, including dataset preparation, experiment iteration, augmentation improvements, and
-  evaluation of subsequent training directions.
+- Build the instrument-control software for Diasense's **quantum diamond microscope**, from device drivers and
+  microwave control to automated measurement sequences.
+- Shape the **NV sensing** experiments with the physics team: proposing which measurements to run and
+  deciding how to implement them, then building and running them.
+- Created the team's **experiment workflow**, giving every measurement a reproducible environment and recorded
+  data; now used daily across the lab.
+- Set up and maintain the company's **internal infrastructure**: self-hosted services, secure remote access,
+  monitoring and automated lab-machine provisioning.
+
+{{< company_title companyName="Grazper Technologies" logoLight="/company_logos/grazper_logo_light.svg" logoDark="/company_logos/grazper_logo_dark.svg" >}}
+
+{{< position title="Machine Learning Software Developer" duration="04/2023 - 06/2026" >}}
+
+- Led the redesign of a legacy multi-camera annotation tool into a **FastAPI + Vue** web application for
+  Grazper's **3D computer vision datasets** (several hours of multi-camera video), built around a **3D-first
+  interaction model** for pose correction and review.
+- Collaborated on fine-tuning **Ultralytics YOLO 2D pose-estimation models** on in-house multi-camera data,
+  making them more robust to outlier poses through dataset preparation and augmentation improvements.
+- Deployed vision models to **NVIDIA Jetson Orin** devices using **ONNX** and **TensorRT**.
 - Co-designed and built an **auto-annotation pipeline** that converted **2D pose-estimation outputs** into
   track-consistent **3D annotations** using triangulation and **Kalman-filter smoothing**, reducing manual
-  work and improving throughput in production annotation workflows.
+  annotation work.
 - Led the company's **migration from Gitea to GitHub**, establishing reproducible CI/CD workflows on
-  containerized **self-hosted GitHub runners** for privacy-sensitive dataset and model pipelines. Check out
-  [this post](/posts/self_hosted_github_runners) for more details.
+  containerized **self-hosted GitHub runners** for privacy-sensitive dataset and model pipelines
+  ([write-up](/posts/self_hosted_github_runners/)).
 - Deployed and maintained core internal platform infrastructure, including a **self-hosted package registry**,
   **Prometheus + Grafana** for observability, and **MLflow** for experiment tracking and model deployment
   workflows.
@@ -49,14 +64,15 @@ cv:
 
 {{< position title="Data Science Student" duration="06/2021 - 07/2022" >}}
 
-- Performed **data processing, statistical analysis, and visualization** for the HR department of Novo
-  Nordisk's largest production site.
+- Supported **HR Business Partners** at Novo Nordisk's largest production site with data-informed workforce
+  decisions around **headcount tracking, hiring allocation, terminations, leave, and absence**.
 - Built automated workflows for **data collection, cleaning, and reporting**, improving the reliability and
   usability of HR data for recurring operational follow-up.
 - Developed dashboards and forecasting tools that helped **non-technical stakeholders** monitor workforce
   trends and planning needs.
 
 {{< company_title companyName="DTU" url="https://www.dtu.dk" logoLight="/company_logos/dtu_logo_light.png" logoDark="/company_logos/dtu_logo_light.png" >}}
+
 {{< position title="Teaching Assistant" duration="02/2021 - 06/2021" >}}
 
 - Assisted teaching the course **02450 -- Introduction to Machine Learning and Data Mining**.
@@ -90,11 +106,11 @@ Implementing and comparing the performance of different Bayesian Neural Networks
 (Ensembles/SWA/SWAG/MultiSWAG) with state-of-the-art deep learning techniques in the task of classifying EEG
 readings while the test subjects imagines performing a task.
 
-{{< position title="Time Series Anomaly Detection with Variational AutoEncoder and GRU" url="https://github.com/JorgeSintes/Advanced_Machine_Learning" >}}
+{{< position title="Time Series Anomaly Detection with Variational AutoEncoder and GRU" url="/files/time-series-anomaly-detection-vae-gru.pdf" >}}
 
 Research project for DTU's Advanced Machine Learning course exploring ways of combining VAEs with RNNs to
 detect anomalies in real-world time-series data from vehicle telemetry, including the design and training of
-novel hybrid architectures. Read the paper [here](/files/time-series-anomaly-detection-vae-gru.pdf).
+novel hybrid architectures. The code is on [GitHub](https://github.com/JorgeSintes/Advanced_Machine_Learning).
 
 ---
 
@@ -106,7 +122,7 @@ Graduate studies focused on machine learning, mathematical modelling, and scient
 relevant work in deep learning, Bayesian machine learning, algorithms and data structures, high-performance
 computing, optimization, and stochastic processes.
 
-{{< position title="BSc + MSc in General Engineering" url="https://www.upv.es/titulaciones/MUII/index-en.html" duration="09/2015 - 07/2020" org="[UPV](https://www.upv.es/)" >}}
+{{< position title="BSc + MSc in General Engineering" url="https://www.upv.es/titulaciones/MUII/index-en.html" duration="09/2015 - 07/2020" org="[Polytechnic University of Valencia (UPV)](https://www.upv.es/)" >}}
 
 Broad engineering education spanning mathematics, physics, electronics, mechanics, control systems, and
 computation, providing a strong foundation for interdisciplinary software and machine learning work.
@@ -149,9 +165,19 @@ computation, providing a strong foundation for interdisciplinary software and ma
 - MLOps
 - MLflow
 - OpenCV
+- ONNX
+- TensorRT
 - Scikit-learn
 - FiftyOne
+{{< /skills >}}
+
+{{< skills title="Agentic AI" >}}
+- PydanticAI
+- MCP servers
 - Ollama
+- OpenCode
+- OpenAI Codex
+- Open WebUI
 {{< /skills >}}
 
 {{< skills title="Numerical" >}}
