@@ -1,6 +1,8 @@
 ---
 title: CV
-description: CV of Jorge Sintes, ML and systems engineer building instrument-control software and infrastructure in Copenhagen.
+description:
+  CV of Jorge Sintes, ML and systems engineer building instrument-control software and infrastructure in
+  Copenhagen.
 baseURL: "https://jorgesintes.dev/cv/"
 cv:
   role: ML & Systems Engineer · Copenhagen
@@ -13,7 +15,6 @@ cv:
   pdf: /files/jorge-sintes-cv.pdf
 ---
 
-
 ## Experience
 
 {{< company_title companyName="Diasense" url="https://diasense.dk" logoLight="/company_logos/diasense_logo_light.svg" logoDark="/company_logos/diasense_logo_dark.svg" >}}
@@ -22,8 +23,8 @@ cv:
 
 - Build the instrument-control software for Diasense's **quantum diamond microscope**, from device drivers and
   microwave control to automated measurement sequences.
-- Shape the **NV sensing** experiments with the physics team: proposing which measurements to run and
-  deciding how to implement them, then building and running them.
+- Shape the **NV sensing** experiments with the physics team: proposing which measurements to run and deciding
+  how to implement them, then building and running them.
 - Created the team's **experiment workflow**, giving every measurement a reproducible environment and recorded
   data; now used daily across the lab.
 - Set up and maintain the company's **internal infrastructure**: self-hosted services, secure remote access,
@@ -84,29 +85,29 @@ cv:
 
 Here are some of the projects I've done in the past or I'm currently doing now:
 
-{{< position title="PureGym MCP" url="https://puregym-mcp.jorgesintes.dev/" >}}
+{{< position title="PureGym MCP" url="https://puregym-mcp.jorgesintes.dev/" duration="03/2026 - 04/2026" >}}
 
-Built a Python client and MCP server for PureGym by reverse-engineering the app's internal API and turning
-it into a reusable automation layer. It provides an MCP interface for class search, booking management, live
+Built a Python client and MCP server for PureGym by reverse-engineering the app's internal API and turning it
+into a reusable automation layer. It provides an MCP interface for class search, booking management, live
 center status, and opening hours for LLM clients and other agent tools.
 
-{{< position title="PureGym Telegram Bot" url="https://github.com/JorgeSintes/puregym-bot" >}}
+{{< position title="PureGym Telegram Bot" url="https://github.com/JorgeSintes/puregym-bot" duration="02/2026 - 03/2026" >}}
 
 Built on top of the PureGym client above to automate bookings, send reminders, and manage classes from
 Telegram.
 
-{{< position title="ScaleGuru" url="https://scaleguru.jorgesintes.dev/" >}}
+{{< position title="ScaleGuru" url="https://scaleguru.jorgesintes.dev/" duration="02/2024 - 05/2024" >}}
 
-A web tool for practicing musical scales and keys, designed for daily use in my own music practice. Built
-with **TypeScript**, with ear-training and visualization features for structured instrument practice.
+A web tool for practicing musical scales and keys, designed for daily use in my own music practice. Built with
+**TypeScript**, with ear-training and visualization features for structured instrument practice.
 
-{{< position title="Bayesian Methods for Electroencephalogram (EEG) Decoding" url="https://github.com/JorgeSintes/CNN_EEG_signals" >}}
+{{< position title="Bayesian Methods for EEG Decoding" url="https://github.com/JorgeSintes/CNN_EEG_signals" duration="02/2022 - 08/2022" >}}
 
 Implementing and comparing the performance of different Bayesian Neural Networks
 (Ensembles/SWA/SWAG/MultiSWAG) with state-of-the-art deep learning techniques in the task of classifying EEG
 readings while the test subjects imagines performing a task.
 
-{{< position title="Time Series Anomaly Detection with Variational AutoEncoder and GRU" url="/files/time-series-anomaly-detection-vae-gru.pdf" >}}
+{{< position title="Time-Series Anomaly Detection with VAE + GRU" url="/files/time-series-anomaly-detection-vae-gru.pdf" duration="04/2021 - 06/2021" >}}
 
 Research project for DTU's Advanced Machine Learning course exploring ways of combining VAEs with RNNs to
 detect anomalies in real-world time-series data from vehicle telemetry, including the design and training of
@@ -118,9 +119,9 @@ novel hybrid architectures. The code is on [GitHub](https://github.com/JorgeSint
 
 {{< position title="MSc in Mathematical Modelling and Computation" url="https://www.dtu.dk/english/education/graduate/msc-programmes/mathematical-modelling-and-computation" duration="09/2020 - 02/2023" org="[Technical University of Denmark (DTU)](https://www.dtu.dk/)" >}}
 
-Graduate studies focused on machine learning, mathematical modelling, and scientific computing, with
-relevant work in deep learning, Bayesian machine learning, algorithms and data structures, high-performance
-computing, optimization, and stochastic processes.
+Graduate studies focused on machine learning, mathematical modelling, and scientific computing, with relevant
+work in deep learning, Bayesian machine learning, algorithms and data structures, high-performance computing,
+optimization, and stochastic processes.
 
 {{< position title="BSc + MSc in General Engineering" url="https://www.upv.es/titulaciones/MUII/index-en.html" duration="09/2015 - 07/2020" org="[Polytechnic University of Valencia (UPV)](https://www.upv.es/)" >}}
 
@@ -132,32 +133,33 @@ computation, providing a strong foundation for interdisciplinary software and ma
 ## Technical Skills
 
 {{< skills title="Languages" >}}
+
 - **Python**
 - **TypeScript/JavaScript**
 - Bash
 - C/C++
 - HTML/CSS
 - LaTeX
-- Matlab
-{{< /skills >}}
+- Matlab {{< /skills >}}
 
 {{< skills title="Backend / APIs" >}}
+
 - **FastAPI**
 - **Pydantic**
 - SQLAlchemy
 - Alembic
 - Flask
-- WebSockets
-{{< /skills >}}
+- WebSockets {{< /skills >}}
 
 {{< skills title="Databases" >}}
+
 - **PostgreSQL**
 - SQL
 - Data modeling
-- DB migrations
-{{< /skills >}}
+- DB migrations {{< /skills >}}
 
 {{< skills title="Machine learning" >}}
+
 - **PyTorch**
 - **PyTorch Lightning**
 - Ultralytics
@@ -168,54 +170,53 @@ computation, providing a strong foundation for interdisciplinary software and ma
 - ONNX
 - TensorRT
 - Scikit-learn
-- FiftyOne
-{{< /skills >}}
+- FiftyOne {{< /skills >}}
 
 {{< skills title="Agentic AI" >}}
+
 - PydanticAI
 - MCP servers
 - Ollama
 - OpenCode
 - OpenAI Codex
-- Open WebUI
-{{< /skills >}}
+- Open WebUI {{< /skills >}}
 
 {{< skills title="Numerical" >}}
+
 - **NumPy**
 - Autograd
-- SciPy
-{{< /skills >}}
+- SciPy {{< /skills >}}
 
 {{< skills title="Infrastructure / DevOps" >}}
+
 - **Docker**
 - **Git**
 - **GitHub Actions**
 - self-hosted runners
 - Linux
 - Gitea (packages)
-- Vim
-{{< /skills >}}
+- Vim {{< /skills >}}
 
 {{< skills title="Observability / Auth" >}}
+
 - **Prometheus**
 - **Grafana**
 - Microsoft Entra ID
 - OpenID Connect
-- OAuth 2.0
-{{< /skills >}}
+- OAuth 2.0 {{< /skills >}}
 
 {{< skills title="Data viz" >}}
+
 - **Pandas**
 - Matplotlib
-- Plotly/Dash
-{{< /skills >}}
+- Plotly/Dash {{< /skills >}}
 
 {{< skills title="Frontend" >}}
+
 - **Vue**
 - **Hugo**
 - Pinia
-- Three.js
-{{< /skills >}}
+- Three.js {{< /skills >}}
 
 ---
 
