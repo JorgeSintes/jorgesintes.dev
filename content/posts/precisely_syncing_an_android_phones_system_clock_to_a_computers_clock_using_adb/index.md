@@ -16,6 +16,8 @@ tweaking. In the latter, you might need to install
 the [Windows subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install). You can find all the
 code from this tutorial on [my GitHub](https://github.com/JorgeSintes/android_sync).
 
+<!--more-->
+
 ## First things first, the phone
 
 Sad news: for this to work, you’ll need a rooted android phone. Access to set the system time programmatically

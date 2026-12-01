@@ -1,16 +1,7 @@
 <div class="company-hero">
-  <img
-    src='{{ .Get "logoLight" }}'
-    alt='{{ .Get "companyName"}} logo'
-    class="company-logo company-logo-light"
-  />
-  <img
-    src='{{ .Get "logoDark" }}'
-    alt='{{ .Get "companyName"}} logo'
-    class="company-logo company-logo-dark"
-  />
+  {{ with .Get "logoLight" }}<img src='{{ . }}' alt="" class="company-logo company-logo-light" />{{ end }}
+  {{ with .Get "logoDark" }}<img src='{{ . }}' alt="" class="company-logo company-logo-dark" />{{ end }}
   <h3 class="company-title">
-    <a href='{{ .Get "url" }}'> {{ .Get "companyName"}} </a>
+    {{ with .Get "url" }}<a href='{{ . }}'>{{ $.Get "companyName" }}</a>{{ else }}{{ .Get "companyName" }}{{ end }}
   </h3>
 </div>
-<hr />

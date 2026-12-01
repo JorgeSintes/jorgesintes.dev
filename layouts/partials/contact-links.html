@@ -1,0 +1,10 @@
+{{- /* Email, GitHub and LinkedIn links. Pass (dict "labels" true) to show text next to the icons. */ -}}
+{{- $links := slice
+  (dict "name" "Email" "icon" "email" "url" (printf "mailto:%s" site.Params.email))
+  (dict "name" "GitHub" "icon" "github" "url" site.Params.github)
+  (dict "name" "LinkedIn" "icon" "linkedin" "url" site.Params.linkedin) -}}
+{{- range $links }}
+<a href="{{ .url }}" class="link-muted"{{ if not $.labels }} aria-label="{{ .name }}"{{ end }}{{ if ne .icon "email" }} rel="me"{{ end }}>
+  {{- partial "icon.html" .icon }}{{ if $.labels }}<span>{{ .name }}</span>{{ end -}}
+</a>
+{{- end }}

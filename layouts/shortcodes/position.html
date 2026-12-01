@@ -1,4 +1,7 @@
 <div class="position">
-  <h4 class="position-title">{{ .Get "title" }}</h4>
-  <p class="position-duration"><em>{{ .Get "duration" }}</em></p>
+  <h4 class="position-title">
+    {{- with .Get "url" }}<a href="{{ . }}">{{ $.Get "title" }}</a>{{ else }}{{ .Get "title" }}{{ end -}}
+  </h4>
+  {{ with .Get "duration" }}<p class="position-duration">{{ . }}</p>{{ end }}
+  {{ with .Get "org" }}<p class="position-org">{{ . | markdownify }}</p>{{ end }}
 </div>

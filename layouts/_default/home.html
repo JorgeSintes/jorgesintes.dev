@@ -1,11 +1,47 @@
 {{ define "main" }}
+<section class="hero">
+  <figure class="hero-photo">
+    <img src="/profile_picture.jpeg" alt="Jorge playing the trombone" width="1080" height="1080" />
+    {{ with .Params.photoCredit }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+  </figure>
+  <div class="hero-text">
+    <h1 class="main-title">{{ site.Title }}</h1>
+    <p class="subtitle">{{ site.Params.subtitle }}</p>
+    <div class="home-content prose">{{ .Content }}</div>
+    <p class="hero-actions">
+      <a href="/cv/" class="button">Read the CV</a>
+      <a href="mailto:{{ site.Params.email }}" class="button button-outline">Get in touch</a>
+    </p>
+  </div>
+</section>
 
-<div class="home-page-container">
-  <img src="/profile_picture.jpeg" alt="Picture of me" />
-  <h1 class="main-title">{{ .Site.Title }}</h1>
-  <h2 class="subtitle">{{ .Site.Params.subtitle }}</h2>
+{{ with .Params.projects }}
+<section class="home-section" id="projects">
+  <h2>Selected projects</h2>
+  <div class="project-grid">
+    {{ range . }}
+    <article class="card project-card">
+      <h3>{{ .name }}</h3>
+      <p>{{ .summary }}</p>
+      <footer>
+        {{ range .links }}<a href="{{ .url }}">{{ .label }}</a>{{ end }}
+      </footer>
+    </article>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
 
-  <div class="home-content">{{ .Content }}</div>
-</div>
-
+<section class="home-section">
+  <h2>Latest writing</h2>
+  <ul class="latest-posts">
+    {{ range first 3 (where site.RegularPages "Section" "posts") }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2006" }}</time>
+    </li>
+    {{ end }}
+  </ul>
+  <p><a href="/posts/">All posts →</a></p>
+</section>
 {{ end }}

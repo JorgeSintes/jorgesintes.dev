@@ -1,17 +1,12 @@
-<article class="article-link">
-  <div class="thumbnail">
-    <a href="{{ .RelPermalink }}">
-      <img src="{{ .RelPermalink }}/thumbnail.jpg" alt="Thumbnail for {{ .Title }}" />
-    </a>
+<article class="card article-link">
+  {{ with .Resources.GetMatch "thumbnail.*" }}
+  <a href="{{ $.RelPermalink }}" class="thumbnail" tabindex="-1" aria-hidden="true">
+    <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" />
+  </a>
+  {{ end }}
+  <div class="article-link-head">
+    <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ partial "post-meta.html" . }}
   </div>
-  <div class="text">
-    <hgroup>
-      <h2>
-        <a href="{{ .RelPermalink }}"> {{ .Title }} </a>
-      </h2>
-      <p datetime="{{ .Date }}">{{ .Date.Format "January 2, 2006" }}</p>
-    </hgroup>
-    <hr />
-    <p>{{ .Summary }}</p>
-  </div>
+  <p class="article-link-summary">{{ .Summary | plainify | htmlUnescape }}</p>
 </article>

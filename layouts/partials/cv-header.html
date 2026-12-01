@@ -1,0 +1,14 @@
+{{ with .Params.cv }}
+<div class="cv-header">
+  <h1>{{ site.Title }}</h1>
+  <p class="cv-role">
+    {{- $parts := split .role " · " }}
+    {{- range $i, $part := $parts }}{{ if $i }} {{ end }}<span class="nowrap">{{ $part }}{{ if lt (add $i 1) (len $parts) }}&nbsp;·{{ end }}</span>{{ end -}}
+  </p>
+  <p class="cv-summary">{{ .summary }}</p>
+  <div class="cv-actions">
+    {{ partial "contact-links.html" (dict "labels" true) }}
+    {{ with .pdf }}<a href="{{ . }}" class="button cv-pdf-button">{{ partial "icon.html" "download" }}<span>Download PDF</span></a>{{ end }}
+  </div>
+</div>
+{{ end }}

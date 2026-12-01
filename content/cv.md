@@ -1,42 +1,54 @@
 ---
 title: CV
-showDate: false
-showAuthor: false
-layout: "profile"
-showTableOfContents: true
-showReadingTime: false
+description:
+  CV of Jorge Sintes, ML and systems engineer building instrument-control software and infrastructure in
+  Copenhagen.
 baseURL: "https://jorgesintes.dev/cv/"
-runtimeDownloads:
-  - path: /files/jorge-sintes-cv.pdf
-    label: Open CV as PDF
+cv:
+  role: ML & Systems Engineer · Copenhagen
+  summary: >-
+    I build the software that runs Diasense's quantum diamond microscope: instrument control, the experiment
+    workflow and the infrastructure around it. I work with the physics team to decide which nitrogen-vacancy
+    (NV) sensing measurements we run and how, with machine learning for data analysis and reconstruction as
+    the next step. Before that I built 3D pose-estimation tooling and ML infrastructure at Grazper
+    Technologies.
+  pdf: /files/jorge-sintes-cv.pdf
 ---
 
 ## Experience
 
-{{< company_title companyName="Grazper Technologies" url="https://www.grazper.com" logoLight="/company_logos/grazper_logo_light.svg" logoDark="/company_logos/grazper_logo_dark.svg" >}}
+{{< company_title companyName="Diasense" url="https://diasense.dk" logoLight="/company_logos/diasense_logo_light.svg" logoDark="/company_logos/diasense_logo_dark.svg" >}}
 
-{{< position title="Machine Learning Software developer" duration="04/2023 - Present" >}}
+{{< position title="ML & Systems Engineer" duration="07/2026 - Present" >}}
 
-- Led the redesign of a legacy multi-camera annotation tool into a modern **FastAPI + Vue** web application
-  tailored to Grazper's large-scale **3D computer vision datasets**, enabling **~10 internal annotators** to
-  work efficiently through a novel **3D-first interaction model** for pose correction and review.
+- Build the instrument-control software for Diasense's **quantum diamond microscope**, from device drivers and
+  microwave control to automated measurement sequences.
+- Shape the **NV sensing** experiments with the physics team: proposing which measurements to run and deciding
+  how to implement them, then building and running them.
+- Created the team's **experiment workflow**, giving every measurement a reproducible environment and recorded
+  data; now used daily across the lab.
+- Set up and maintain the company's **internal infrastructure**: self-hosted services, secure remote access,
+  monitoring and automated lab-machine provisioning.
 
-- Collaborated on fine-tuning **Ultralytics YOLO 2D pose-estimation models** on Grazper's in-house
-  multi-camera datasets, including dataset preparation, experiment iteration, augmentation improvements, and
-  evaluation of subsequent training directions.
+{{< company_title companyName="Grazper Technologies" logoLight="/company_logos/grazper_logo_light.svg" logoDark="/company_logos/grazper_logo_dark.svg" >}}
 
+{{< position title="Machine Learning Software Developer" duration="04/2023 - 06/2026" >}}
+
+- Led the redesign of a legacy multi-camera annotation tool into a **FastAPI + Vue** web application for
+  Grazper's **3D computer vision datasets** (several hours of multi-camera video), built around a **3D-first
+  interaction model** for pose correction and review.
+- Collaborated on fine-tuning **Ultralytics YOLO 2D pose-estimation models** on in-house multi-camera data,
+  making them more robust to outlier poses through dataset preparation and augmentation improvements.
+- Deployed vision models to **NVIDIA Jetson Orin** devices using **ONNX** and **TensorRT**.
 - Co-designed and built an **auto-annotation pipeline** that converted **2D pose-estimation outputs** into
   track-consistent **3D annotations** using triangulation and **Kalman-filter smoothing**, reducing manual
-  work and improving throughput in production annotation workflows.
-
+  annotation work.
 - Led the company's **migration from Gitea to GitHub**, establishing reproducible CI/CD workflows on
-  containerized **self-hosted GitHub runners** for privacy-sensitive dataset and model pipelines. Check out
-  [this post](/posts/self_hosted_github_runners) for more details.
-
+  containerized **self-hosted GitHub runners** for privacy-sensitive dataset and model pipelines
+  ([write-up](/posts/self_hosted_github_runners/)).
 - Deployed and maintained core internal platform infrastructure, including a **self-hosted package registry**,
   **Prometheus + Grafana** for observability, and **MLflow** for experiment tracking and model deployment
   workflows.
-
 - Built a speech-driven internal prototype during a company hackathon, using voice segmentation,
   speech-to-text, and an internal **MCP** server to expose Grazper product commands to a local language-model
   agent.
@@ -44,10 +56,8 @@ runtimeDownloads:
 {{< position title="Master Thesis Student" duration="07/2022 - 02/2023" >}}
 
 - Researched methods to **improve 3D human pose estimation** using IoT sole-pressure sensors.
-
 - Designed a supervised model predicting pressure signals to **attempt monocular 3D pose estimation without
   physical sensors**.
-
 - Master's thesis:
   [Guiding 3D Human Pose Estimation using Feet Pressure Sensors](https://jorgesintes.dev/files/jorge-sintes-master-thesis.pdf).
 
@@ -55,24 +65,74 @@ runtimeDownloads:
 
 {{< position title="Data Science Student" duration="06/2021 - 07/2022" >}}
 
-- Performed **data processing, statistical analysis, and visualization** for the HR department of Novo
-  Nordisk's largest production site.
+- Supported **HR Business Partners** at Novo Nordisk's largest production site with data-informed workforce
+  decisions around **headcount tracking, hiring allocation, terminations, leave, and absence**.
 - Built automated workflows for **data collection, cleaning, and reporting**, improving the reliability and
   usability of HR data for recurring operational follow-up.
 - Developed dashboards and forecasting tools that helped **non-technical stakeholders** monitor workforce
   trends and planning needs.
 
 {{< company_title companyName="DTU" url="https://www.dtu.dk" logoLight="/company_logos/dtu_logo_light.png" logoDark="/company_logos/dtu_logo_light.png" >}}
+
 {{< position title="Teaching Assistant" duration="02/2021 - 06/2021" >}}
 
 - Assisted teaching the course **02450 -- Introduction to Machine Learning and Data Mining**.
 - Supervised weekly labs for **40+ students** and evaluated course projects.
 
+---
+
+## Projects
+
+Here are some of the projects I've done in the past or I'm currently doing now:
+
+{{< position title="PureGym MCP" url="https://puregym-mcp.jorgesintes.dev/" duration="03/2026 - 04/2026" >}}
+
+Built a Python client and MCP server for PureGym by reverse-engineering the app's internal API and turning it
+into a reusable automation layer. It provides an MCP interface for class search, booking management, live
+center status, and opening hours for LLM clients and other agent tools.
+
+{{< position title="PureGym Telegram Bot" url="https://github.com/JorgeSintes/puregym-bot" duration="02/2026 - 03/2026" >}}
+
+Built on top of the PureGym client above to automate bookings, send reminders, and manage classes from
+Telegram.
+
+{{< position title="ScaleGuru" url="https://scaleguru.jorgesintes.dev/" duration="02/2024 - 05/2024" >}}
+
+A web tool for practicing musical scales and keys, designed for daily use in my own music practice. Built with
+**TypeScript**, with ear-training and visualization features for structured instrument practice.
+
+{{< position title="Bayesian Methods for EEG Decoding" url="https://github.com/JorgeSintes/CNN_EEG_signals" duration="02/2022 - 08/2022" >}}
+
+Implementing and comparing the performance of different Bayesian Neural Networks
+(Ensembles/SWA/SWAG/MultiSWAG) with state-of-the-art deep learning techniques in the task of classifying EEG
+readings while the test subjects imagines performing a task.
+
+{{< position title="Time-Series Anomaly Detection with VAE + GRU" url="/files/time-series-anomaly-detection-vae-gru.pdf" duration="04/2021 - 06/2021" >}}
+
+Research project for DTU's Advanced Machine Learning course exploring ways of combining VAEs with RNNs to
+detect anomalies in real-world time-series data from vehicle telemetry, including the design and training of
+novel hybrid architectures. The code is on [GitHub](https://github.com/JorgeSintes/Advanced_Machine_Learning).
+
+---
+
+## Education
+
+{{< position title="MSc in Mathematical Modelling and Computation" url="https://www.dtu.dk/english/education/graduate/msc-programmes/mathematical-modelling-and-computation" duration="09/2020 - 02/2023" org="[Technical University of Denmark (DTU)](https://www.dtu.dk/)" >}}
+
+Graduate studies focused on machine learning, mathematical modelling, and scientific computing, with relevant
+work in deep learning, Bayesian machine learning, algorithms and data structures, high-performance computing,
+optimization, and stochastic processes.
+
+{{< position title="BSc + MSc in General Engineering" url="https://www.upv.es/titulaciones/MUII/index-en.html" duration="09/2015 - 07/2020" org="[Polytechnic University of Valencia (UPV)](https://www.upv.es/)" >}}
+
+Broad engineering education spanning mathematics, physics, electronics, mechanics, control systems, and
+computation, providing a strong foundation for interdisciplinary software and machine learning work.
+
+---
+
 ## Technical Skills
 
-{{< icontitle iconClass="fa-solid fa-terminal" title="Languages" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Languages" >}}
 
 - **Python**
 - **TypeScript/JavaScript**
@@ -80,31 +140,25 @@ runtimeDownloads:
 - C/C++
 - HTML/CSS
 - LaTeX
-- Matlab {{< /multicolumnlist >}}
+- Matlab {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-server" title="Backend / APIs" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Backend / APIs" >}}
 
 - **FastAPI**
 - **Pydantic**
 - SQLAlchemy
 - Alembic
 - Flask
-- WebSockets {{< /multicolumnlist >}}
+- WebSockets {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-database" title="Databases" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Databases" >}}
 
 - **PostgreSQL**
 - SQL
 - Data modeling
-- DB migrations {{< /multicolumnlist >}}
+- DB migrations {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-circle-nodes" title="Machine learning" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Machine learning" >}}
 
 - **PyTorch**
 - **PyTorch Lightning**
@@ -113,21 +167,27 @@ runtimeDownloads:
 - MLOps
 - MLflow
 - OpenCV
+- ONNX
+- TensorRT
 - Scikit-learn
-- FiftyOne
-- Ollama {{< /multicolumnlist >}}
+- FiftyOne {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-microchip" title="Numerical" >}}
+{{< skills title="Agentic AI" >}}
 
-{{< multicolumnlist >}}
+- PydanticAI
+- MCP servers
+- Ollama
+- OpenCode
+- OpenAI Codex
+- Open WebUI {{< /skills >}}
+
+{{< skills title="Numerical" >}}
 
 - **NumPy**
 - Autograd
-- SciPy {{< /multicolumnlist >}}
+- SciPy {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-cubes" title="Infrastructure / DevOps" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Infrastructure / DevOps" >}}
 
 - **Docker**
 - **Git**
@@ -135,96 +195,47 @@ runtimeDownloads:
 - self-hosted runners
 - Linux
 - Gitea (packages)
-- Vim {{< /multicolumnlist >}}
+- Vim {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-shield-halved" title="Observability / Auth" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Observability / Auth" >}}
 
 - **Prometheus**
 - **Grafana**
 - Microsoft Entra ID
 - OpenID Connect
-- OAuth 2.0 {{< /multicolumnlist >}}
+- OAuth 2.0 {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-chart-line" title="Data viz" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Data viz" >}}
 
 - **Pandas**
 - Matplotlib
-- Plotly/Dash {{< /multicolumnlist >}}
+- Plotly/Dash {{< /skills >}}
 
-{{< icontitle iconClass="fa-solid fa-palette" title="Frontend" >}}
-
-{{< multicolumnlist >}}
+{{< skills title="Frontend" >}}
 
 - **Vue**
 - **Hugo**
 - Pinia
-- Three.js {{< /multicolumnlist >}}
-
----
-
-## Projects
-
-Here are some of the projects I've done in the past or I'm currently doing now:
-
-- [PureGym MCP](https://puregym-mcp.jorgesintes.dev/) \
-  Built a Python client and MCP server for PureGym by reverse-engineering the app's internal API and turning
-  it into a reusable automation layer. It provides an MCP interface for class search, booking management, live
-  center status, and opening hours for LLM clients and other agent tools.
-
-- [PureGym Telegram Bot](https://github.com/JorgeSintes/puregym-bot) \
-  Built on top of the PureGym client above to automate bookings, send reminders, and manage classes from
-  Telegram.
-
-- [ScaleGuru](https://scaleguru.jorgesintes.dev/) \
-  A web tool for practicing musical scales and keys, designed for daily use in my own music practice. Built
-  with **TypeScript**, with ear-training and visualization features for structured instrument practice.
-- [Bayesian Methods for Electroencephalogram (EEG) Decoding](https://github.com/JorgeSintes/CNN_EEG_signals) \
-  Implementing and comparing the performance of different Bayesian Neural Networks
-  (Ensembles/SWA/SWAG/MultiSWAG) with state-of-the-art deep learning techniques in the task of classifying EEG
-  readings while the test subjects imagines performing a task.
-- [Time Series Anomaly Detection with Variational AutoEncoder and GRU](https://github.com/JorgeSintes/Advanced_Machine_Learning)
-  \
-  Research project for DTU's Advanced Machine Learning course exploring ways of combining VAEs with RNNs to
-  detect anomalies in real-world time-series data from vehicle telemetry, including the design and training of
-  novel hybrid architectures. Read the paper [here](/files/time-series-anomaly-detection-vae-gru.pdf).
-
----
-
-## Education
-
-- [MSc in Mathematical Modelling and Computation](https://www.dtu.dk/english/education/graduate/msc-programmes/mathematical-modelling-and-computation)
-  at [Technical University of Denmark (DTU)](https://www.dtu.dk/): _09/2020 - 02/2023_\
-  Graduate studies focused on machine learning, mathematical modelling, and scientific computing, with
-  relevant work in deep learning, Bayesian machine learning, algorithms and data structures, high-performance
-  computing, optimization, and stochastic processes.
-
-- [BSc + MSc in General Engineering](https://www.upv.es/titulaciones/MUII/index-en.html) at
-  [UPV](https://www.upv.es/): _09/2015 - 07/2020_\
-  Broad engineering education spanning mathematics, physics, electronics, mechanics, control systems, and
-  computation, providing a strong foundation for interdisciplinary software and machine learning work.
+- Three.js {{< /skills >}}
 
 ---
 
 ## About Me
 
-{{< icontitle iconClass="fa-solid fa-music" title="Music" >}}
+{{< icontitle icon="music" title="Music" >}}
 
 I play trombone in orchestras, jazz ensembles, and modern music bands. For me, music is about sharing
 something I love with other people, and staying creative through improvisation.
 
-{{< icontitle iconClass="fa-solid fa-person-running" title="Sports" >}}
+{{< icontitle icon="running" title="Sports" >}}
 
 I stay active through running, cycling, strength training, and occasional bouldering, mainly to stay healthy,
 challenge myself and enjoy the social side of training.
 
-{{< icontitle iconClass="fa-solid fa-language" title="Languages" >}}
+{{< icontitle icon="globe" title="Languages" >}}
 
 Spanish and Catalan (native), English (professional).
 
-{{< icontitle iconClass="fa-solid fa-address-card" title="References" >}}
+{{< icontitle icon="address-card" title="References" >}}
 
 Available upon request.

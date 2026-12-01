@@ -1,23 +1,39 @@
-{{ define "title" }} {{ .Title }} {{ end }} {{ define "main" }}
-<div class="article-grid container">
-  {{ with .Resources.GetMatch "thumbnail.*" }}
-  <div class="thumbnail-container">
-    <img class="thumbnail-img" src="{{ .RelPermalink }}" alt="Thumbnail for {{ $.Title }}" />
+{{ define "header" }}
+{{ if .Params.cv }}{{ partial "cv-header.html" . }}{{ else }}
+<h1>{{ .Title }}</h1>
+{{ if eq .Section "posts" }}{{ partial "post-meta.html" . }}{{ end }}
+{{ end }}
+{{ end }}
+
+{{ define "main" }}
+<div class="article-grid">
+  <div class="text-container prose">
+    {{ with .Resources.GetMatch "thumbnail.*" }}
+    <img class="thumbnail-img" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" />
+    {{ end }}
+    {{ .Content }}
+    {{ if eq .Section "posts" }}
+    <nav class="post-nav" aria-label="More posts">
+      {{ with .PrevInSection }}<a href="{{ .RelPermalink }}" class="post-nav-older"><small>← Older</small>{{ .Title }}</a>{{ end }}
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}" class="post-nav-newer"><small>Newer →</small>{{ .Title }}</a>{{ end }}
+    </nav>
+    <p><a href="/posts/">← All posts</a></p>
+    {{ end }}
   </div>
-  {{ end }}
-  <div class="text-container">{{ .Content }}</div>
-  <div class="toc-container">
-    <aside class="toc">{{ .TableOfContents }}</aside>
-    <div id="scroll-to-top-container">
-      <button id="scroll-to-top-btn">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
-          <!--!Font Awesome Free 6.5.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-          <path
-            d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"
-          />
-        </svg>
-      </button>
+  {{ if .Fragments.Headings }}
+  <aside class="toc-container">
+    <div class="toc">
+      <details>
+        <summary>On this page</summary>
+        {{ .TableOfContents }}
+      </details>
+      <script>
+        // Always open on desktop (where the summary is hidden); collapsed on smaller screens.
+        document.currentScript.previousElementSibling.open = matchMedia("(min-width: 1024px)").matches;
+      </script>
+      <a href="#top" class="back-to-top link-muted">↑ Back to top</a>
     </div>
-  </div>
+  </aside>
+  {{ end }}
 </div>
 {{ end }}
