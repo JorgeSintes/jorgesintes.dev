@@ -22,9 +22,12 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" href="/posts/index.xml" title="{{ site.Title }}" />
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/catppuccin-latte.css" />
-    <link rel="stylesheet" href="/css/catppuccin-macchiato.css" />
-    <link rel="stylesheet" href="/css/site.css" />
+    {{- /* CSS and JS live in assets/ and get a content hash in their file name, so a deploy is never served stale from a cache. */}}
+    {{- range slice "css/catppuccin-latte.css" "css/catppuccin-macchiato.css" "css/site.css" }}
+    {{- with resources.Get . | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}" />
+    {{- end }}
+    {{- end }}
   </head>
 
   <body>
@@ -40,8 +43,10 @@
       </main>
       <footer class="site-footer">{{ partial "footer.html" . }}</footer>
     </div>
-    <script src="/js/theme-switcher.js"></script>
-    <script src="/js/turtle.js"></script>
-    <script src="/js/copy-code.js"></script>
+    {{- range slice "js/theme-switcher.js" "js/turtle.js" "js/copy-code.js" }}
+    {{- with resources.Get . | fingerprint }}
+    <script src="{{ .RelPermalink }}"></script>
+    {{- end }}
+    {{- end }}
   </body>
 </html>
