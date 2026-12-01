@@ -85,11 +85,12 @@ cv:
 
 Here are some of the projects I've done in the past or I'm currently doing now:
 
-{{< position title="PureGym MCP" url="https://puregym-mcp.jorgesintes.dev/" duration="03/2026 - 04/2026" >}}
+{{< position title="PureGym MCP" url="/posts/building_a_puregym_mcp_server/" duration="03/2026 - 04/2026" >}}
 
 Built a Python client and MCP server for PureGym by reverse-engineering the app's internal API and turning it
 into a reusable automation layer. It provides an MCP interface for class search, booking management, live
-center status, and opening hours for LLM clients and other agent tools.
+center status, and opening hours for LLM clients and other agent tools. The code is on
+[GitHub](https://github.com/JorgeSintes/puregym-mcp).
 
 {{< position title="PureGym Telegram Bot" url="https://github.com/JorgeSintes/puregym-bot" duration="02/2026 - 03/2026" >}}
 

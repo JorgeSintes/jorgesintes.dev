@@ -10,8 +10,7 @@ functionality.
 
 The project is called [puregym-mcp](https://github.com/JorgeSintes/puregym-mcp). It exposes structured tools
 to search classes, list centers, inspect bookings, check live center status and opening hours, and, when
-credentials are configured, book or cancel classes. It even has a
-[landing page](https://puregym-mcp.jorgesintes.dev)!
+credentials are configured, book or cancel classes.
 
 <!--more-->
 
@@ -150,10 +149,6 @@ The server is also accessible over `streamable-http` and `sse`, so you can host 
 clients consume it. That is great and all right up until you remember that your hosted PureGym MCP is now
 reachable by someone more than just you.
 
-You can, of course, serve it unauthenticated without the booking functionality. I am hosting one you can use
-freely at {{< copyurl url="https://puregym-mcp.jorgesintes.dev/mcp" >}}. It is intentionally anonymous and
-read-only, and if it does not meet your expectations, I am pleased to offer a 100% money-back guarantee.
-
 ### Auth
 
 MCP clients usually support a few different authentication modes:
@@ -201,7 +196,6 @@ The project is now published on PyPI, has a CLI entrypoint, and has docs you can
 
 - GitHub: [JorgeSintes/puregym-mcp](https://github.com/JorgeSintes/puregym-mcp)
 - PyPI: [puregym-mcp](https://pypi.org/project/puregym-mcp/)
-- Docs: [puregym-mcp.jorgesintes.dev](https://puregym-mcp.jorgesintes.dev)
 
 That's it! thanks for reading. If you end up using it, want more features, or run into bugs, feel free to
 reach out!
